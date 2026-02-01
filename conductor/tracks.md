@@ -34,5 +34,5 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [ ] **Track: Jarvis Atomic PTT (Insta-Paste)**
+- [x] **Track: Jarvis Atomic PTT (Insta-Paste)**
   *Link: [./tracks/jarvis_atomic_ptt_20260201/](./tracks/jarvis_atomic_ptt_20260201/)*
