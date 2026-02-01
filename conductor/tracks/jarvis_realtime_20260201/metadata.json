@@ -1,0 +1,8 @@
+{
+  "track_id": "jarvis_realtime_20260201",
+  "type": "feat",
+  "status": "new",
+  "created_at": "2026-02-01T21:27:09Z",
+  "updated_at": "2026-02-01T21:27:09Z",
+  "description": "Implement real-time streaming transcription with partial results displayed in the active window."
+}
