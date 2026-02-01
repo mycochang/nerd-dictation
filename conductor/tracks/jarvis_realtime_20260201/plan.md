@@ -1,9 +1,10 @@
 # Implementation Plan: Real-time Streaming
 
-## Phase 1: Research
-- [ ] Task: Research faster-whisper streaming and VAD options
-- [ ] Task: Research backspace/correction logic for ydotool
+## Phase 1: Research & Prototype
+- [ ] Task: Research \`faster-whisper\` segment yielding (Online ASR)
+- [ ] Task: Create \`scripts/stream_transcribe.py\` (Standalone prototype)
+- [ ] Task: Integrate prototype with \`ydotool\` (Append-only mode)
 
-## Phase 2: Prototype
-- [ ] Task: Create 'stream_client.py' to pipe mic audio to daemon
-- [ ] Task: Update Daemon to handle streams
+## Phase 2: System Integration
+- [ ] Task: Update PTT Handler to use Streaming Client
+- [ ] Task: Verify end-to-end latency reduction
