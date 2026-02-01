@@ -31,3 +31,8 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 - [ ] **Track: Jarvis Real-time Streaming**
   *Link: [./tracks/jarvis_realtime_20260201/](./tracks/jarvis_realtime_20260201/)*
+
+---
+
+- [ ] **Track: Jarvis Atomic PTT (Insta-Paste)**
+  *Link: [./tracks/jarvis_atomic_ptt_20260201/](./tracks/jarvis_atomic_ptt_20260201/)*

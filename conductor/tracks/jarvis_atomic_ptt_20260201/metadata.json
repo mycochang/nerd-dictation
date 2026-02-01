@@ -1,0 +1,8 @@
+{
+  "track_id": "jarvis_atomic_ptt_20260201",
+  "type": "feat",
+  "status": "new",
+  "created_at": "2026-02-01T23:16:59Z",
+  "updated_at": "2026-02-01T23:16:59Z",
+  "description": "Replace typing simulation with atomic clipboard injection (Insta-Paste) and optimize model speed."
+}
