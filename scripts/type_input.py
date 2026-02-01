@@ -4,7 +4,7 @@ import sys
 
 def type_text(text):
     """
-    Simulates keyboard input using ydotool.
+    Simulates keyboard input using ydotool (OPTIMIZED).
     """
     if not text or not text.strip():
         return
@@ -20,8 +20,9 @@ def type_text(text):
             
         print(f"DEBUG: Typing '{text}' using socket {env['YDOTOOL_SOCKET']}", file=sys.stderr)
             
-        # Type the text
-        subprocess.run(["ydotool", "type", text], env=env, check=True)
+        # Type the text with ZERO delay for speed
+        # --next-delay 0 makes it nearly atomic
+        subprocess.run(["ydotool", "type", "--next-delay", "0", text], env=env, check=True)
         
     except Exception as e:
         print(f"Typing Error: {e}", file=sys.stderr)

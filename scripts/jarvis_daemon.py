@@ -6,7 +6,7 @@ import time
 from faster_whisper import WhisperModel
 
 # Configuration
-MODEL_SIZE = "tiny.en"
+MODEL_SIZE = "Systran/faster-distil-whisper-small.en"
 DEVICE = "cpu" 
 COMPUTE_TYPE = "int8" 
 RUNTIME_DIR = os.environ.get('XDG_RUNTIME_DIR', '/tmp')

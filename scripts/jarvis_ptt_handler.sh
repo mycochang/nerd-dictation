@@ -13,7 +13,8 @@ PID_FILE="${PID_FILE:-$RUNTIME_DIR/jarvis_ptt.pid}"
 # Scripts
 PYTHON_INTERPRETER="${PYTHON_INTERPRETER:-$HOME/miniconda3/bin/python3}"
 TRANSCRIBER="$HOME/repos/nerd-dictation/scripts/transcribe.py"
-TYPER="$HOME/repos/nerd-dictation/scripts/type_input.py"
+PASTER="$HOME/repos/nerd-dictation/scripts/paste_input.py"
+# TYPER="$HOME/repos/nerd-dictation/scripts/type_input.py"
 
 function notify() {
     notify-send "Jarvis PTT" "$1" -t 500
@@ -64,9 +65,9 @@ elif [ "$COMMAND" == "stop" ]; then
     # If python is mocked in test, this will just exit 0
     TEXT=$("$PYTHON_INTERPRETER" "$TRANSCRIBER" "$AUDIO_FILE")
     
-    # Type
+    # Type (Paste)
     if [ -n "$TEXT" ]; then
-        "$PYTHON_INTERPRETER" "$TYPER" "$TEXT"
+        "$PYTHON_INTERPRETER" "$PASTER" "$TEXT"
     fi
 else
     echo "Usage: $0 {start|stop}"
