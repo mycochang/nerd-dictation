@@ -11,7 +11,7 @@ AUDIO_FILE="${AUDIO_FILE:-$RUNTIME_DIR/jarvis_ptt.wav}"
 PID_FILE="${PID_FILE:-$RUNTIME_DIR/jarvis_ptt.pid}"
 
 # Scripts
-PYTHON_INTERPRETER="${PYTHON_INTERPRETER:-$HOME/miniconda3/bin/python3}"
+PYTHON_INTERPRETER="${PYTHON_INTERPRETER:-$HOME/repos/nerd-dictation/.venv/bin/python3}"
 TRANSCRIBER="$HOME/repos/nerd-dictation/scripts/transcribe.py"
 PASTER="$HOME/repos/nerd-dictation/scripts/paste_input.py"
 # TYPER="$HOME/repos/nerd-dictation/scripts/type_input.py"

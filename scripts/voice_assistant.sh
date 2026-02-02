@@ -39,7 +39,7 @@ if [ -f "$PID_FILE" ]; then
     # Transcribe
     echo "Action: Transcribing..." >> "$LOG"
     START_TIME=$(date +%s%N)
-    TEXT=$($HOME/miniconda3/bin/python3 "$TRANSCRIBER" "$AUDIO_FILE")
+    TEXT=$($HOME/repos/nerd-dictation/.venv/bin/python3 "$TRANSCRIBER" "$AUDIO_FILE")
     END_TIME=$(date +%s%N)
     DURATION=$(( ($END_TIME - $START_TIME) / 1000000 ))
     echo "Transcription Result ($DURATION ms): '$TEXT'" >> "$LOG"
@@ -47,7 +47,7 @@ if [ -f "$PID_FILE" ]; then
     # Type
     if [ -n "$TEXT" ]; then
         echo "Action: Typing..." >> "$LOG"
-        $HOME/miniconda3/bin/python3 "$TYPER" "$TEXT"
+        $HOME/repos/nerd-dictation/.venv/bin/python3 "$TYPER" "$TEXT"
         notify "Done."
     else
         echo "Warning: Empty transcription." >> "$LOG"
