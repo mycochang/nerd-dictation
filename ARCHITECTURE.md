@@ -103,4 +103,16 @@ graph TD
 | **Service (L)** | `systemd/user/jarvis-listener.service` | `~/.config/systemd/user/...` | **Systemd** |
 | **Service (D)** | `systemd/user/jarvis.service` | `~/.config/systemd/user/...` | **Systemd** |
 
+## Benchmarking & Performance
+
+To measure the real-world latency of the daemon (Model + Socket overhead), use the provided benchmark script:
+
+```bash
+# This sends a dummy 2s audio file to the running daemon 5 times
+.venv/bin/python3 scripts/benchmark_daemon.py
+```
+
+Current benchmark targets (CPU, int8, Ryzen 9): ~1000ms per 2s of audio.
+
+
 ```
