@@ -57,11 +57,25 @@ class JarvisDaemon:
             if not data:
                 return
                 
-            audio_file = data
+            # Sanitize and Validate Path
+            audio_file = os.path.abspath(os.path.expanduser(data))
+            
+            # Common audio/container extensions supported by ffmpeg
+            ALLOWED_EXTENSIONS = {
+                '.wav', '.mp3', '.m4a', '.ogg', '.flac', 
+                '.aac', '.opus', '.webm', '.mp4', '.m4v', '.mkv'
+            }
+            _, ext = os.path.splitext(audio_file.lower())
+            
+            if ext not in ALLOWED_EXTENSIONS:
+                print(f"Blocked invalid file type: {audio_file}")
+                client_socket.sendall(b"ERROR: Invalid file type. Only audio files allowed.")
+                return
+
             print(f"Transcribing: {audio_file}")
             
-            if not os.path.exists(audio_file):
-                client_socket.sendall(b"ERROR: File not found")
+            if not os.path.isfile(audio_file):
+                client_socket.sendall(b"ERROR: File not found or not a regular file")
                 return
 
             # Transcribe
@@ -105,7 +119,8 @@ class JarvisDaemon:
             self.server.close()
         except:
             pass
-        if os.path.exists(self.socket_path):
+        # Only remove socket if we created it (not systemd)
+        if not os.environ.get('LISTEN_FDS') and os.path.exists(self.socket_path):
             os.remove(self.socket_path)
         sys.exit(0)
 
