@@ -14,7 +14,7 @@ TYPER="$SCRIPT_DIR/type_input.py"
 SPEAKER="$SCRIPT_DIR/speak.py"
 
 function notify() {
-    notify-send "Jarvis" "$1" -t 1000
+    notify-send -u critical "Jarvis" "$1" -t 1000
 }
 
 # Toggle Logic

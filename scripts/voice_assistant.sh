@@ -20,7 +20,7 @@ TRANSCRIBER="$SCRIPT_DIR/transcribe.py"
 TYPER="$SCRIPT_DIR/type_input.py"
 
 function notify() {
-    notify-send "Jarvis" "$1" -t 1000
+    notify-send -u critical "Jarvis" "$1" -t 1000
 }
 
 if [ -f "$PID_FILE" ]; then

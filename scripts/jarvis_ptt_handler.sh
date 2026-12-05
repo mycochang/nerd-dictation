@@ -17,7 +17,7 @@ PASTER="$SCRIPT_DIR/paste_input.py"
 # TYPER="$SCRIPT_DIR/type_input.py"
 
 function notify() {
-    notify-send "Jarvis PTT" "$1" -t 500
+    notify-send -u critical "Jarvis PTT" "$1" -t 500
 }
 
 COMMAND="$1"
